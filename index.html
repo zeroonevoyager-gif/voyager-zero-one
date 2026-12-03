@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Voyager Zero One</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        /* FONT SYSTEM */
+
+        :root {
+            --font-small: 13px;
+            --font-body: 16px;
+            --font-card: 20px;
+            --font-section: 28px;
+            --font-hero: 36px;
+        }
+
+        /* GLOBAL */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Exo', sans-serif;
+            background: #080d19;
+            color: #ffffff;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 13, 25, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Audiowide', sans-serif;
+            font-size: var(--font-small);
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #dddddd;
+            text-decoration: none;
+            font-size: var(--font-small);
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            opacity: 0.65;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 110px 25px 60px;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.48),
+                    rgba(0, 0, 0, 0.65)
+                ),
+                url("background.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .hero h1 {
+            font-family: 'Audiowide', sans-serif;
+            font-size: var(--font-hero);
+            line-height: 1.35;
+            max-width: 650px;
+            margin-bottom: 22px;
+            color: #ffffff;
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: var(--font-body);
+            line-height: 1.9;
+            color: #dddddd;
+            margin-bottom: 28px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .music-button {
+            padding: 12px 28px;
+            border: 1px solid rgba(255,255,255,0.45);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.12);
+            color: #ffffff;
+            font-family: 'Exo', sans-serif;
+            font-size: var(--font-body);
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .music-button:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .explore-button {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: var(--font-body);
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.45);
+            transition: 0.3s;
+        }
+
+        .explore-button:hover {
+            opacity: 0.65;
+        }
+
+        /* SOCIAL MEDIA */
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            font-size: var(--font-card);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: 0.3s ease;
+        }
+
+        .social-links a:hover {
+            opacity: 0.5;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section:not(.hero) {
+            padding: 75px 7%;
+            text-align: center;
+        }
+
+        section h2 {
+            font-family: 'Audiowide', sans-serif;
+            font-size: var(--font-section);
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .section-description {
+            max-width: 650px;
+            margin: 0 auto 35px;
+            color: #b8becb;
+            font-size: var(--font-body);
+            line-height: 1.9;
+        }
+
+        /* CHARACTERS */
+
+        #characters {
+            background: #111c32;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .character-card {
+            background: #192640;
+            border-radius: 5px;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .character-image {
+            width: 100%;
+            aspect-ratio: 3/2;
+            height: auto;
+            display: flex;
+            justify-content: flex;
+            align-items: center;
+            background: 293a58;
+            color: #aeb9ca;
+            font-size: var(--font-small);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .character-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .character-info {
+            padding: 17px;
+        }
+
+        .character-info h3 {
+            font-family: 'Audiowide', sans-serif;
+            font-size: var(--font-card);
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .character-info p {
+            color: #c0c7d3;
+            font-size: var(--font-body);
+            line-height: 1.8;
+        }
+
+        /* ABOUT */
+
+        #about {
+            background: #080d19;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 35px;
+        }
+
+        .about-card {
+            padding: 22px;
+            background: #111c32;
+            border-left: 2px solid #536985;
+            border-radius: 3px;
+            text-align: left;
+        }
+
+        .about-card h3 {
+            color: #ffffff;
+            font-family: 'Audiowide', sans-serif;
+            font-size: var(--font-card);
+            margin-bottom: 12px;
+        }
+
+        .about-card p {
+            color: #c0c7d3;
+            line-height: 1.9;
+            font-size: var(--font-body);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 20px;
+            text-align: center;
+            background: #080d19;
+            color: #858d9c;
+            font-size: var(--font-small);
+        }
+
+        /* METEOR TRANSITION: HOME TO CHARACTERS */
+
+        .meteor-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .meteor-layer.active {
+            visibility: visible;
+            animation: meteorLayerFade 2.6s ease-out forwards;
+        }
+
+        /* Subtle cinematic blue light across the full frame.
+           The meteor itself remains unchanged. */
+        .meteor-layer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            background:
+                radial-gradient(ellipse at 50% 50%,
+                    transparent 42%,
+                    rgba(35, 85, 170, 0.20) 76%,
+                    rgba(20, 55, 125, 0.40) 100%);
+            box-shadow:
+                inset 0 0 90px rgba(65, 125, 235, 0.14),
+                inset 0 0 190px rgba(35, 85, 180, 0.12);
+            mix-blend-mode: screen;
+        }
+
+        .meteor-layer.active::before {
+            animation: frameBlueGlow 2.6s ease-out forwards;
+        }
+
+        @keyframes frameBlueGlow {
+            0% {
+                opacity: 0;
+                filter: blur(12px);
+            }
+            22% {
+                opacity: 1;
+                filter: blur(2px);
+            }
+            62% {
+                opacity: 0.82;
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 0;
+                filter: blur(12px);
+            }
+        }
+
+        .meteor {
+            position: absolute;
+            top: -32vh;
+            left: 50%;
+            margin-left: -3.5px;
+            width: 7px;
+            height: 280px;
+            border-radius: 50%;
+            opacity: 0;
+            transform: translate3d(0,0,0);
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(180,215,255,0.18) 48%,
+                rgba(220,238,255,0.9) 88%,
+                #ffffff 100%
+            );
+            filter: drop-shadow(0 0 8px rgba(170,210,255,0.95))
+                    drop-shadow(0 0 22px rgba(115,170,255,0.8));
+        }
+
+        .meteor::before {
+            content: "";
+            position: absolute;
+            bottom: -7px;
+            left: -5px;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 12px 5px rgba(210,232,255,0.95),
+                        0 0 34px 13px rgba(105,165,255,0.65);
+        }
+
+        /* One meteor, centered, with its bright head leading downward. */
+        .meteor-layer.active .meteor-main {
+            animation: meteorFlight 1.85s cubic-bezier(0.18,0.62,0.32,1) 0.05s both;
+        }
+
+        @keyframes meteorFlight {
+            0% {
+                opacity: 0;
+                transform: translate3d(0,0,0);
+            }
+            12% {
+                opacity: 1;
+            }
+            78% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(0,145vh,0);
+            }
+        }
+
+        @keyframes meteorLayerFade {
+            0% { opacity: 1; }
+            78% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            nav {
+                padding: 14px 5%;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            .hero {
+                background-attachment: scroll;
+                min-height: 100vh;
+            }
+
+            section:not(.hero) {
+                padding: 65px 7%;
+            }
+
+            .character-grid,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .character-image {
+                height: 210px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <div class="logo">VOYAGER ZERO ONE</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#characters">Characters</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- METEOR TRANSITION EFFECT -->
+    <div class="meteor-layer" id="meteorLayer" aria-hidden="true">
+        <span class="meteor meteor-main"></span>
+    </div>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <h1>Welcome to Voyager Zero One</h1>
+
+        <p>
+            An indie one-shot comic (in development) that tells
+            a story about the cosmic beings and their superpowers.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button
+                class="music-button"
+                onclick="toggleMusic()"
+                id="musicButton">
+                Play Music
+            </button>
+
+            <a href="#characters" class="explore-button">
+                Explore the Universe
+            </a>
+
+        </div>
+
+        <!-- SOCIAL MEDIA -->
+
+        <div class="social-links">
+
+            <a href="https://www.instagram.com/voyagerzeroone/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="https://x.com/VoyagerZeroOne"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@voyager.zero.one"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="TikTok">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHARACTERS SECTION -->
+
+    <section id="characters">
+
+        <h2>Characters</h2>
+
+        <p class="section-description">
+            Meet the cosmic beings who inhabit the universe
+            of Voyager Zero One.
+        </p>
+
+        <div class="character-grid">
+
+            <div class="character-card">
+
+                <div class="character-image">
+                    <img src="character-01.png" alt="Character 01">
+                </div>
+
+                <div class="character-info">
+                    <h3>Reima</h3>
+                    <p>
+                        Character description will be added here.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="character-card">
+
+                <div class="character-image">
+                    <img src="character-02.png" alt="Character 02">
+                </div>
+
+                <div class="character-info">
+                    <h3>Stella</h3>
+                    <p>
+                        Character description will be added here.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="character-card">
+
+                <div class="character-image">
+                    <img src="character-03.png" alt="Character 03">
+                </div>
+
+                <div class="character-info">
+                    <h3>Boska</h3>
+                    <p>
+                        Character description will be added here.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
+
+        <h2>About the Comic</h2>
+
+        <p class="section-description">
+            Learn more about the universe, story,
+            and development of Voyager Zero One.
+        </p>
+
+        <div class="about-grid">
+
+            <div class="about-card">
+                <h3>Synopsis</h3>
+                <p>
+                  In the earth year 2100, humanity is facing extinction crisis
+                  due to the alien's invasion. Folklore's said, there will come 
+                  a savior who brings humanity a hope to save their own civilization.
+                  They belief it is a cosmic celestial being that called as "Voyager."
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Universe & Lore</h3>
+                <p>
+                    Every corner in the wild space, lies an entity who lives and ruled their 
+                  own territory. They are known as the cosmic celestial being. Planets, Satellites, Star, 
+                  Solar Systems, Galaxies, and Voids were all ruled by their own celestial guardians. 
+                  Voyager is an independent being who has no authority, but freely travels upon the vast,
+                  bringing blessings. Despite of their noble role, not all of them were trully savior. 
+                  As the Voyager reach it's limits, they'll slowly deceased. Some of them refused to vanish, 
+                  so they serve their hunger to devastated any core of lives, such as cosmic energy or living beings.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Production Information</h3>
+                <p>
+                    We are actively in production now! Aiming to released in 2027.  
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3>Development Updates</h3>
+                <p>
+                    Follow the latest progress and announcements
+                    about Voyager Zero One in our social media!
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            &copy; 2026 Voyager Zero One. All Rights Reserved.
+        </p>
+    </footer>
+
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio id="music" loop>
+        <source src="background.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const music = document.getElementById("music");
+        const musicButton = document.getElementById("musicButton");
+
+        // Trigger the meteor shower when scrolling down from Home toward Characters.
+        const homeSection = document.getElementById("home");
+        const meteorLayer = document.getElementById("meteorLayer");
+        let previousScrollY = window.scrollY;
+        let meteorIsRunning = false;
+
+        window.addEventListener("scroll", () => {
+            const currentScrollY = window.scrollY;
+            const triggerPoint = homeSection.offsetHeight * 0.30;
+
+            if (
+                currentScrollY > previousScrollY &&
+                previousScrollY <= triggerPoint &&
+                currentScrollY > triggerPoint &&
+                !meteorIsRunning
+            ) {
+                meteorIsRunning = true;
+
+                // Restart the CSS animation each time the transition is triggered.
+                meteorLayer.classList.remove("active");
+                void meteorLayer.offsetWidth;
+                meteorLayer.classList.add("active");
+
+                window.setTimeout(() => {
+                    meteorLayer.classList.remove("active");
+                    meteorIsRunning = false;
+                }, 2700);
+            }
+
+            previousScrollY = currentScrollY;
+        }, { passive: true });
+
+        async function toggleMusic() {
+
+            if (music.paused) {
+
+                try {
+                    await music.play();
+                    musicButton.textContent = "Pause Music";
+                } catch (error) {
+                    alert("Unable to play music. Please check your audio file.");
+                }
+
+            } else {
+
+                music.pause();
+                musicButton.textContent = "Play Music";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
